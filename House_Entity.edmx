@@ -1,0 +1,837 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Houses_SystemModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Bills">
+          <Key>
+            <PropertyRef Name="BillID" />
+          </Key>
+          <Property Name="BillID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HouseID" Type="int" />
+          <Property Name="CategoryID" Type="int" />
+          <Property Name="BillMonth" Type="date" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="DueDate" Type="date" />
+          <Property Name="Status" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Budgets">
+          <Key>
+            <PropertyRef Name="BudgetID" />
+          </Key>
+          <Property Name="BudgetID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HouseID" Type="int" />
+          <Property Name="BudgetMonth" Type="date" />
+          <Property Name="BudgetAmount" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="ExpenseCategories">
+          <Key>
+            <PropertyRef Name="CategoryID" />
+          </Key>
+          <Property Name="CategoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Expenses">
+          <Key>
+            <PropertyRef Name="ExpenseID" />
+          </Key>
+          <Property Name="ExpenseID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HouseID" Type="int" Nullable="false" />
+          <Property Name="CategoryID" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+          <Property Name="Amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="ExpenseDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FamilyMembers">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HouseID" Type="int" />
+          <Property Name="Full_Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Phone" Type="varchar" MaxLength="20" />
+          <Property Name="Relationship" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Houses">
+          <Key>
+            <PropertyRef Name="HouseID" />
+          </Key>
+          <Property Name="HouseID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HouseName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Payments">
+          <Key>
+            <PropertyRef Name="PaymentID" />
+          </Key>
+          <Property Name="PaymentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BillID" Type="int" />
+          <Property Name="MemberID" Type="int" />
+          <Property Name="AmountPaid" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="PaymentDate" Type="datetime" />
+          <Property Name="PaymentMethod" Type="varchar" MaxLength="50" />
+          <Property Name="Notes" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <Association Name="FK__Bills__CategoryI__52593CB8">
+          <End Role="ExpenseCategories" Type="Self.ExpenseCategories" Multiplicity="0..1" />
+          <End Role="Bills" Type="Self.Bills" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ExpenseCategories">
+              <PropertyRef Name="CategoryID" />
+            </Principal>
+            <Dependent Role="Bills">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Bills__HouseID__5165187F">
+          <End Role="Houses" Type="Self.Houses" Multiplicity="0..1" />
+          <End Role="Bills" Type="Self.Bills" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Houses">
+              <PropertyRef Name="HouseID" />
+            </Principal>
+            <Dependent Role="Bills">
+              <PropertyRef Name="HouseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Budgets__HouseID__5CD6CB2B">
+          <End Role="Houses" Type="Self.Houses" Multiplicity="0..1" />
+          <End Role="Budgets" Type="Self.Budgets" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Houses">
+              <PropertyRef Name="HouseID" />
+            </Principal>
+            <Dependent Role="Budgets">
+              <PropertyRef Name="HouseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Expenses__Catego__628FA481">
+          <End Role="ExpenseCategories" Type="Self.ExpenseCategories" Multiplicity="1" />
+          <End Role="Expenses" Type="Self.Expenses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ExpenseCategories">
+              <PropertyRef Name="CategoryID" />
+            </Principal>
+            <Dependent Role="Expenses">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Expenses__HouseI__619B8048">
+          <End Role="Houses" Type="Self.Houses" Multiplicity="1" />
+          <End Role="Expenses" Type="Self.Expenses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Houses">
+              <PropertyRef Name="HouseID" />
+            </Principal>
+            <Dependent Role="Expenses">
+              <PropertyRef Name="HouseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__FamilyMem__House__4CA06362">
+          <End Role="Houses" Type="Self.Houses" Multiplicity="0..1" />
+          <End Role="FamilyMembers" Type="Self.FamilyMembers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Houses">
+              <PropertyRef Name="HouseID" />
+            </Principal>
+            <Dependent Role="FamilyMembers">
+              <PropertyRef Name="HouseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Payments__BillID__571DF1D5">
+          <End Role="Bills" Type="Self.Bills" Multiplicity="0..1" />
+          <End Role="Payments" Type="Self.Payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bills">
+              <PropertyRef Name="BillID" />
+            </Principal>
+            <Dependent Role="Payments">
+              <PropertyRef Name="BillID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Payments__Member__5812160E">
+          <End Role="FamilyMembers" Type="Self.FamilyMembers" Multiplicity="0..1" />
+          <End Role="Payments" Type="Self.Payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FamilyMembers">
+              <PropertyRef Name="MemberID" />
+            </Principal>
+            <Dependent Role="Payments">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="Dayle_Payment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Delete_Bill" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="BillID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_Budget" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="BudgetID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_Categories" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CategoryID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_Expenses" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ExpenseID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_FamilyMembers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MemberID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_House" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="HouseID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_Payment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="PaymentID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="insert_Bills" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="HouseID" Type="int" Mode="In" />
+          <Parameter Name="CategoryID" Type="int" Mode="In" />
+          <Parameter Name="BillMonth" Type="date" Mode="In" />
+          <Parameter Name="Amount" Type="decimal" Mode="In" />
+          <Parameter Name="DueDate" Type="date" Mode="In" />
+          <Parameter Name="status" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="insert_Budget" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="HouseID" Type="int" Mode="In" />
+          <Parameter Name="BudgetMonth" Type="date" Mode="In" />
+          <Parameter Name="BudgetAmount" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="insert_Categories" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CategoryName" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Insert_Expenses" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="HouseID" Type="int" Mode="In" />
+          <Parameter Name="CategoryID" Type="int" Mode="In" />
+          <Parameter Name="Description" Type="nvarchar" Mode="In" />
+          <Parameter Name="Amount" Type="decimal" Mode="In" />
+          <Parameter Name="ExpenseDate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="Insert_FamilyMembers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="HouseID" Type="int" Mode="In" />
+          <Parameter Name="Full_Name" Type="nvarchar" Mode="In" />
+          <Parameter Name="Phone" Type="varchar" Mode="In" />
+          <Parameter Name="Relationship" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Insert_House" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="HouseName" Type="nvarchar" Mode="In" />
+          <Parameter Name="Address" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="insert_Payment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="BillID" Type="int" Mode="In" />
+          <Parameter Name="MemberID" Type="int" Mode="In" />
+          <Parameter Name="AmountPaid" Type="decimal" Mode="In" />
+          <Parameter Name="PaymentDate" Type="datetime" Mode="In" />
+          <Parameter Name="PaymentMethod" Type="varchar" Mode="In" />
+          <Parameter Name="Notes" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Update_Bills" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="BillID" Type="int" Mode="In" />
+          <Parameter Name="HouseID" Type="int" Mode="In" />
+          <Parameter Name="CategoryID" Type="int" Mode="In" />
+          <Parameter Name="BillMonth" Type="date" Mode="In" />
+          <Parameter Name="Amount" Type="decimal" Mode="In" />
+          <Parameter Name="DueDate" Type="date" Mode="In" />
+          <Parameter Name="status" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Update_Budget" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="BudgetID" Type="int" Mode="In" />
+          <Parameter Name="HouseID" Type="int" Mode="In" />
+          <Parameter Name="BudgetMonth" Type="date" Mode="In" />
+          <Parameter Name="BudgetAmount" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="Update_Categories" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CategoryID" Type="int" Mode="In" />
+          <Parameter Name="CategoryName" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Update_Expenses" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ExpenseID" Type="int" Mode="In" />
+          <Parameter Name="HouseID" Type="int" Mode="In" />
+          <Parameter Name="CategoryID" Type="int" Mode="In" />
+          <Parameter Name="Description" Type="nvarchar" Mode="In" />
+          <Parameter Name="Amount" Type="decimal" Mode="In" />
+          <Parameter Name="ExpenseDate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="Update_FamilyMembers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MemberID" Type="int" Mode="In" />
+          <Parameter Name="HouseID" Type="int" Mode="In" />
+          <Parameter Name="Full_Name" Type="nvarchar" Mode="In" />
+          <Parameter Name="Phone" Type="varchar" Mode="In" />
+          <Parameter Name="Relationship" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Update_House" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="HouseID" Type="int" Mode="In" />
+          <Parameter Name="HouseName" Type="nvarchar" Mode="In" />
+          <Parameter Name="Address" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Update_Payment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="PaymentID" Type="int" Mode="In" />
+          <Parameter Name="BillID" Type="int" Mode="In" />
+          <Parameter Name="MemberID" Type="int" Mode="In" />
+          <Parameter Name="AmountPaid" Type="decimal" Mode="In" />
+          <Parameter Name="PaymentDate" Type="datetime" Mode="In" />
+          <Parameter Name="PaymentMethod" Type="varchar" Mode="In" />
+          <Parameter Name="Notes" Type="nvarchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="Houses_SystemModelStoreContainer">
+          <EntitySet Name="Bills" EntityType="Self.Bills" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Budgets" EntityType="Self.Budgets" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ExpenseCategories" EntityType="Self.ExpenseCategories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Expenses" EntityType="Self.Expenses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FamilyMembers" EntityType="Self.FamilyMembers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Houses" EntityType="Self.Houses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Payments" EntityType="Self.Payments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Bills__CategoryI__52593CB8" Association="Self.FK__Bills__CategoryI__52593CB8">
+            <End Role="ExpenseCategories" EntitySet="ExpenseCategories" />
+            <End Role="Bills" EntitySet="Bills" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Bills__HouseID__5165187F" Association="Self.FK__Bills__HouseID__5165187F">
+            <End Role="Houses" EntitySet="Houses" />
+            <End Role="Bills" EntitySet="Bills" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Budgets__HouseID__5CD6CB2B" Association="Self.FK__Budgets__HouseID__5CD6CB2B">
+            <End Role="Houses" EntitySet="Houses" />
+            <End Role="Budgets" EntitySet="Budgets" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Expenses__Catego__628FA481" Association="Self.FK__Expenses__Catego__628FA481">
+            <End Role="ExpenseCategories" EntitySet="ExpenseCategories" />
+            <End Role="Expenses" EntitySet="Expenses" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Expenses__HouseI__619B8048" Association="Self.FK__Expenses__HouseI__619B8048">
+            <End Role="Houses" EntitySet="Houses" />
+            <End Role="Expenses" EntitySet="Expenses" />
+          </AssociationSet>
+          <AssociationSet Name="FK__FamilyMem__House__4CA06362" Association="Self.FK__FamilyMem__House__4CA06362">
+            <End Role="Houses" EntitySet="Houses" />
+            <End Role="FamilyMembers" EntitySet="FamilyMembers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Payments__BillID__571DF1D5" Association="Self.FK__Payments__BillID__571DF1D5">
+            <End Role="Bills" EntitySet="Bills" />
+            <End Role="Payments" EntitySet="Payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Payments__Member__5812160E" Association="Self.FK__Payments__Member__5812160E">
+            <End Role="FamilyMembers" EntitySet="FamilyMembers" />
+            <End Role="Payments" EntitySet="Payments" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Houses_SystemModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Bill">
+          <Key>
+            <PropertyRef Name="BillID" />
+          </Key>
+          <Property Name="BillID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HouseID" Type="Int32" />
+          <Property Name="CategoryID" Type="Int32" />
+          <Property Name="BillMonth" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Amount" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DueDate" Type="DateTime" Precision="0" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ExpenseCategory" Relationship="Self.FK__Bills__CategoryI__52593CB8" FromRole="Bills" ToRole="ExpenseCategories" />
+          <NavigationProperty Name="House" Relationship="Self.FK__Bills__HouseID__5165187F" FromRole="Bills" ToRole="Houses" />
+          <NavigationProperty Name="Payments" Relationship="Self.FK__Payments__BillID__571DF1D5" FromRole="Bills" ToRole="Payments" />
+        </EntityType>
+        <EntityType Name="Budget">
+          <Key>
+            <PropertyRef Name="BudgetID" />
+          </Key>
+          <Property Name="BudgetID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HouseID" Type="Int32" />
+          <Property Name="BudgetMonth" Type="DateTime" Precision="0" />
+          <Property Name="BudgetAmount" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="House" Relationship="Self.FK__Budgets__HouseID__5CD6CB2B" FromRole="Budgets" ToRole="Houses" />
+        </EntityType>
+        <EntityType Name="ExpenseCategory">
+          <Key>
+            <PropertyRef Name="CategoryID" />
+          </Key>
+          <Property Name="CategoryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Bills" Relationship="Self.FK__Bills__CategoryI__52593CB8" FromRole="ExpenseCategories" ToRole="Bills" />
+          <NavigationProperty Name="Expenses" Relationship="Self.FK__Expenses__Catego__628FA481" FromRole="ExpenseCategories" ToRole="Expenses" />
+        </EntityType>
+        <EntityType Name="Expens">
+          <Key>
+            <PropertyRef Name="ExpenseID" />
+          </Key>
+          <Property Name="ExpenseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HouseID" Type="Int32" Nullable="false" />
+          <Property Name="CategoryID" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="ExpenseDate" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="ExpenseCategory" Relationship="Self.FK__Expenses__Catego__628FA481" FromRole="Expenses" ToRole="ExpenseCategories" />
+          <NavigationProperty Name="House" Relationship="Self.FK__Expenses__HouseI__619B8048" FromRole="Expenses" ToRole="Houses" />
+        </EntityType>
+        <EntityType Name="FamilyMember">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HouseID" Type="Int32" />
+          <Property Name="Full_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Relationship" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="House" Relationship="Self.FK__FamilyMem__House__4CA06362" FromRole="FamilyMembers" ToRole="Houses" />
+          <NavigationProperty Name="Payments" Relationship="Self.FK__Payments__Member__5812160E" FromRole="FamilyMembers" ToRole="Payments" />
+        </EntityType>
+        <EntityType Name="House">
+          <Key>
+            <PropertyRef Name="HouseID" />
+          </Key>
+          <Property Name="HouseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HouseName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Bills" Relationship="Self.FK__Bills__HouseID__5165187F" FromRole="Houses" ToRole="Bills" />
+          <NavigationProperty Name="Budgets" Relationship="Self.FK__Budgets__HouseID__5CD6CB2B" FromRole="Houses" ToRole="Budgets" />
+          <NavigationProperty Name="Expenses" Relationship="Self.FK__Expenses__HouseI__619B8048" FromRole="Houses" ToRole="Expenses" />
+          <NavigationProperty Name="FamilyMembers" Relationship="Self.FK__FamilyMem__House__4CA06362" FromRole="Houses" ToRole="FamilyMembers" />
+        </EntityType>
+        <EntityType Name="Payment">
+          <Key>
+            <PropertyRef Name="PaymentID" />
+          </Key>
+          <Property Name="PaymentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BillID" Type="Int32" />
+          <Property Name="MemberID" Type="Int32" />
+          <Property Name="AmountPaid" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="PaymentMethod" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Notes" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Bill" Relationship="Self.FK__Payments__BillID__571DF1D5" FromRole="Payments" ToRole="Bills" />
+          <NavigationProperty Name="FamilyMember" Relationship="Self.FK__Payments__Member__5812160E" FromRole="Payments" ToRole="FamilyMembers" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <Association Name="FK__Bills__CategoryI__52593CB8">
+          <End Role="ExpenseCategories" Type="Self.ExpenseCategory" Multiplicity="0..1" />
+          <End Role="Bills" Type="Self.Bill" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ExpenseCategories">
+              <PropertyRef Name="CategoryID" />
+            </Principal>
+            <Dependent Role="Bills">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Bills__HouseID__5165187F">
+          <End Role="Houses" Type="Self.House" Multiplicity="0..1" />
+          <End Role="Bills" Type="Self.Bill" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Houses">
+              <PropertyRef Name="HouseID" />
+            </Principal>
+            <Dependent Role="Bills">
+              <PropertyRef Name="HouseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Payments__BillID__571DF1D5">
+          <End Role="Bills" Type="Self.Bill" Multiplicity="0..1" />
+          <End Role="Payments" Type="Self.Payment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bills">
+              <PropertyRef Name="BillID" />
+            </Principal>
+            <Dependent Role="Payments">
+              <PropertyRef Name="BillID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Budgets__HouseID__5CD6CB2B">
+          <End Role="Houses" Type="Self.House" Multiplicity="0..1" />
+          <End Role="Budgets" Type="Self.Budget" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Houses">
+              <PropertyRef Name="HouseID" />
+            </Principal>
+            <Dependent Role="Budgets">
+              <PropertyRef Name="HouseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Expenses__Catego__628FA481">
+          <End Role="ExpenseCategories" Type="Self.ExpenseCategory" Multiplicity="1" />
+          <End Role="Expenses" Type="Self.Expens" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ExpenseCategories">
+              <PropertyRef Name="CategoryID" />
+            </Principal>
+            <Dependent Role="Expenses">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Expenses__HouseI__619B8048">
+          <End Role="Houses" Type="Self.House" Multiplicity="1" />
+          <End Role="Expenses" Type="Self.Expens" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Houses">
+              <PropertyRef Name="HouseID" />
+            </Principal>
+            <Dependent Role="Expenses">
+              <PropertyRef Name="HouseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__FamilyMem__House__4CA06362">
+          <End Role="Houses" Type="Self.House" Multiplicity="0..1" />
+          <End Role="FamilyMembers" Type="Self.FamilyMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Houses">
+              <PropertyRef Name="HouseID" />
+            </Principal>
+            <Dependent Role="FamilyMembers">
+              <PropertyRef Name="HouseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Payments__Member__5812160E">
+          <End Role="FamilyMembers" Type="Self.FamilyMember" Multiplicity="0..1" />
+          <End Role="Payments" Type="Self.Payment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FamilyMembers">
+              <PropertyRef Name="MemberID" />
+            </Principal>
+            <Dependent Role="Payments">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Houses_SystemEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Bills" EntityType="Self.Bill" />
+          <EntitySet Name="Budgets" EntityType="Self.Budget" />
+          <EntitySet Name="ExpenseCategories" EntityType="Self.ExpenseCategory" />
+          <EntitySet Name="Expenses" EntityType="Self.Expens" />
+          <EntitySet Name="FamilyMembers" EntityType="Self.FamilyMember" />
+          <EntitySet Name="Houses" EntityType="Self.House" />
+          <EntitySet Name="Payments" EntityType="Self.Payment" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+          <AssociationSet Name="FK__Bills__CategoryI__52593CB8" Association="Self.FK__Bills__CategoryI__52593CB8">
+            <End Role="ExpenseCategories" EntitySet="ExpenseCategories" />
+            <End Role="Bills" EntitySet="Bills" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Bills__HouseID__5165187F" Association="Self.FK__Bills__HouseID__5165187F">
+            <End Role="Houses" EntitySet="Houses" />
+            <End Role="Bills" EntitySet="Bills" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Payments__BillID__571DF1D5" Association="Self.FK__Payments__BillID__571DF1D5">
+            <End Role="Bills" EntitySet="Bills" />
+            <End Role="Payments" EntitySet="Payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Budgets__HouseID__5CD6CB2B" Association="Self.FK__Budgets__HouseID__5CD6CB2B">
+            <End Role="Houses" EntitySet="Houses" />
+            <End Role="Budgets" EntitySet="Budgets" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Expenses__Catego__628FA481" Association="Self.FK__Expenses__Catego__628FA481">
+            <End Role="ExpenseCategories" EntitySet="ExpenseCategories" />
+            <End Role="Expenses" EntitySet="Expenses" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Expenses__HouseI__619B8048" Association="Self.FK__Expenses__HouseI__619B8048">
+            <End Role="Houses" EntitySet="Houses" />
+            <End Role="Expenses" EntitySet="Expenses" />
+          </AssociationSet>
+          <AssociationSet Name="FK__FamilyMem__House__4CA06362" Association="Self.FK__FamilyMem__House__4CA06362">
+            <End Role="Houses" EntitySet="Houses" />
+            <End Role="FamilyMembers" EntitySet="FamilyMembers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Payments__Member__5812160E" Association="Self.FK__Payments__Member__5812160E">
+            <End Role="FamilyMembers" EntitySet="FamilyMembers" />
+            <End Role="Payments" EntitySet="Payments" />
+          </AssociationSet>
+          <FunctionImport Name="Delete_Bill">
+          <Parameter Name="BillID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="insert_Bills">
+            <Parameter Name="HouseID" Mode="In" Type="Int32" />
+            <Parameter Name="CategoryID" Mode="In" Type="Int32" />
+            <Parameter Name="BillMonth" Mode="In" Type="DateTime" />
+            <Parameter Name="Amount" Mode="In" Type="Decimal" />
+            <Parameter Name="DueDate" Mode="In" Type="DateTime" />
+            <Parameter Name="status" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Update_Bills">
+            <Parameter Name="BillID" Mode="In" Type="Int32" />
+            <Parameter Name="HouseID" Mode="In" Type="Int32" />
+            <Parameter Name="CategoryID" Mode="In" Type="Int32" />
+            <Parameter Name="BillMonth" Mode="In" Type="DateTime" />
+            <Parameter Name="Amount" Mode="In" Type="Decimal" />
+            <Parameter Name="DueDate" Mode="In" Type="DateTime" />
+            <Parameter Name="status" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_Budget">
+          <Parameter Name="BudgetID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="insert_Budget">
+            <Parameter Name="HouseID" Mode="In" Type="Int32" />
+            <Parameter Name="BudgetMonth" Mode="In" Type="DateTime" />
+            <Parameter Name="BudgetAmount" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="Update_Budget">
+            <Parameter Name="BudgetID" Mode="In" Type="Int32" />
+            <Parameter Name="HouseID" Mode="In" Type="Int32" />
+            <Parameter Name="BudgetMonth" Mode="In" Type="DateTime" />
+            <Parameter Name="BudgetAmount" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_Categories">
+          <Parameter Name="CategoryID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="insert_Categories">
+          <Parameter Name="CategoryName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Update_Categories">
+            <Parameter Name="CategoryID" Mode="In" Type="Int32" />
+            <Parameter Name="CategoryName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_Expenses">
+          <Parameter Name="ExpenseID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_Expenses">
+            <Parameter Name="HouseID" Mode="In" Type="Int32" />
+            <Parameter Name="CategoryID" Mode="In" Type="Int32" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="Amount" Mode="In" Type="Decimal" />
+            <Parameter Name="ExpenseDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Update_Expenses">
+            <Parameter Name="ExpenseID" Mode="In" Type="Int32" />
+            <Parameter Name="HouseID" Mode="In" Type="Int32" />
+            <Parameter Name="CategoryID" Mode="In" Type="Int32" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="Amount" Mode="In" Type="Decimal" />
+            <Parameter Name="ExpenseDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_FamilyMembers">
+          <Parameter Name="MemberID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_FamilyMembers">
+            <Parameter Name="HouseID" Mode="In" Type="Int32" />
+            <Parameter Name="Full_Name" Mode="In" Type="String" />
+            <Parameter Name="Phone" Mode="In" Type="String" />
+            <Parameter Name="Relationship" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Update_FamilyMembers">
+            <Parameter Name="MemberID" Mode="In" Type="Int32" />
+            <Parameter Name="HouseID" Mode="In" Type="Int32" />
+            <Parameter Name="Full_Name" Mode="In" Type="String" />
+            <Parameter Name="Phone" Mode="In" Type="String" />
+            <Parameter Name="Relationship" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_House">
+          <Parameter Name="HouseID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_House">
+            <Parameter Name="HouseName" Mode="In" Type="String" />
+            <Parameter Name="Address" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Update_House">
+            <Parameter Name="HouseID" Mode="In" Type="Int32" />
+            <Parameter Name="HouseName" Mode="In" Type="String" />
+            <Parameter Name="Address" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_Payment">
+          <Parameter Name="PaymentID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="insert_Payment">
+            <Parameter Name="BillID" Mode="In" Type="Int32" />
+            <Parameter Name="MemberID" Mode="In" Type="Int32" />
+            <Parameter Name="AmountPaid" Mode="In" Type="Decimal" />
+            <Parameter Name="PaymentDate" Mode="In" Type="DateTime" />
+            <Parameter Name="PaymentMethod" Mode="In" Type="String" />
+            <Parameter Name="Notes" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Update_Payment">
+            <Parameter Name="PaymentID" Mode="In" Type="Int32" />
+            <Parameter Name="BillID" Mode="In" Type="Int32" />
+            <Parameter Name="MemberID" Mode="In" Type="Int32" />
+            <Parameter Name="AmountPaid" Mode="In" Type="Decimal" />
+            <Parameter Name="PaymentDate" Mode="In" Type="DateTime" />
+            <Parameter Name="PaymentMethod" Mode="In" Type="String" />
+            <Parameter Name="Notes" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Dayle_Payment" ReturnType="Collection(Houses_SystemModel.Dayle_Payment_Result)" />
+        </EntityContainer>
+        <ComplexType Name="Dayle_Payment_Result">
+          <Property Type="DateTime" Name="PaymentDay" Nullable="true" />
+          <Property Type="String" Name="Full_Name" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="BillMonth" Nullable="false" />
+          <Property Type="Decimal" Name="Amount" Nullable="true" Precision="38" Scale="2" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Houses_SystemModelStoreContainer" CdmEntityContainer="Houses_SystemEntities">
+          <EntitySetMapping Name="Bills">
+            <EntityTypeMapping TypeName="Houses_SystemModel.Bill">
+              <MappingFragment StoreEntitySet="Bills">
+                <ScalarProperty Name="BillID" ColumnName="BillID" />
+                <ScalarProperty Name="HouseID" ColumnName="HouseID" />
+                <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+                <ScalarProperty Name="BillMonth" ColumnName="BillMonth" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Budgets">
+            <EntityTypeMapping TypeName="Houses_SystemModel.Budget">
+              <MappingFragment StoreEntitySet="Budgets">
+                <ScalarProperty Name="BudgetID" ColumnName="BudgetID" />
+                <ScalarProperty Name="HouseID" ColumnName="HouseID" />
+                <ScalarProperty Name="BudgetMonth" ColumnName="BudgetMonth" />
+                <ScalarProperty Name="BudgetAmount" ColumnName="BudgetAmount" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ExpenseCategories">
+            <EntityTypeMapping TypeName="Houses_SystemModel.ExpenseCategory">
+              <MappingFragment StoreEntitySet="ExpenseCategories">
+                <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Expenses">
+            <EntityTypeMapping TypeName="Houses_SystemModel.Expens">
+              <MappingFragment StoreEntitySet="Expenses">
+                <ScalarProperty Name="ExpenseID" ColumnName="ExpenseID" />
+                <ScalarProperty Name="HouseID" ColumnName="HouseID" />
+                <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="ExpenseDate" ColumnName="ExpenseDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FamilyMembers">
+            <EntityTypeMapping TypeName="Houses_SystemModel.FamilyMember">
+              <MappingFragment StoreEntitySet="FamilyMembers">
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="HouseID" ColumnName="HouseID" />
+                <ScalarProperty Name="Full_Name" ColumnName="Full_Name" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Relationship" ColumnName="Relationship" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Houses">
+            <EntityTypeMapping TypeName="Houses_SystemModel.House">
+              <MappingFragment StoreEntitySet="Houses">
+                <ScalarProperty Name="HouseID" ColumnName="HouseID" />
+                <ScalarProperty Name="HouseName" ColumnName="HouseName" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Payments">
+            <EntityTypeMapping TypeName="Houses_SystemModel.Payment">
+              <MappingFragment StoreEntitySet="Payments">
+                <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+                <ScalarProperty Name="BillID" ColumnName="BillID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="AmountPaid" ColumnName="AmountPaid" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="Houses_SystemModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Delete_Bill" FunctionName="Houses_SystemModel.Store.Delete_Bill" />
+          <FunctionImportMapping FunctionImportName="insert_Bills" FunctionName="Houses_SystemModel.Store.insert_Bills" />
+          <FunctionImportMapping FunctionImportName="Update_Bills" FunctionName="Houses_SystemModel.Store.Update_Bills" />
+          <FunctionImportMapping FunctionImportName="Delete_Budget" FunctionName="Houses_SystemModel.Store.Delete_Budget" />
+          <FunctionImportMapping FunctionImportName="insert_Budget" FunctionName="Houses_SystemModel.Store.insert_Budget" />
+          <FunctionImportMapping FunctionImportName="Update_Budget" FunctionName="Houses_SystemModel.Store.Update_Budget" />
+          <FunctionImportMapping FunctionImportName="Delete_Categories" FunctionName="Houses_SystemModel.Store.Delete_Categories" />
+          <FunctionImportMapping FunctionImportName="insert_Categories" FunctionName="Houses_SystemModel.Store.insert_Categories" />
+          <FunctionImportMapping FunctionImportName="Update_Categories" FunctionName="Houses_SystemModel.Store.Update_Categories" />
+          <FunctionImportMapping FunctionImportName="Delete_Expenses" FunctionName="Houses_SystemModel.Store.Delete_Expenses" />
+          <FunctionImportMapping FunctionImportName="Insert_Expenses" FunctionName="Houses_SystemModel.Store.Insert_Expenses" />
+          <FunctionImportMapping FunctionImportName="Update_Expenses" FunctionName="Houses_SystemModel.Store.Update_Expenses" />
+          <FunctionImportMapping FunctionImportName="Delete_FamilyMembers" FunctionName="Houses_SystemModel.Store.Delete_FamilyMembers" />
+          <FunctionImportMapping FunctionImportName="Insert_FamilyMembers" FunctionName="Houses_SystemModel.Store.Insert_FamilyMembers" />
+          <FunctionImportMapping FunctionImportName="Update_FamilyMembers" FunctionName="Houses_SystemModel.Store.Update_FamilyMembers" />
+          <FunctionImportMapping FunctionImportName="Delete_House" FunctionName="Houses_SystemModel.Store.Delete_House" />
+          <FunctionImportMapping FunctionImportName="Insert_House" FunctionName="Houses_SystemModel.Store.Insert_House" />
+          <FunctionImportMapping FunctionImportName="Update_House" FunctionName="Houses_SystemModel.Store.Update_House" />
+          <FunctionImportMapping FunctionImportName="Delete_Payment" FunctionName="Houses_SystemModel.Store.Delete_Payment" />
+          <FunctionImportMapping FunctionImportName="insert_Payment" FunctionName="Houses_SystemModel.Store.insert_Payment" />
+          <FunctionImportMapping FunctionImportName="Update_Payment" FunctionName="Houses_SystemModel.Store.Update_Payment" />
+          <FunctionImportMapping FunctionImportName="Dayle_Payment" FunctionName="Houses_SystemModel.Store.Dayle_Payment">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Houses_SystemModel.Dayle_Payment_Result">
+                <ScalarProperty Name="PaymentDay" ColumnName="PaymentDay" />
+                <ScalarProperty Name="Full_Name" ColumnName="Full_Name" />
+                <ScalarProperty Name="BillMonth" ColumnName="BillMonth" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

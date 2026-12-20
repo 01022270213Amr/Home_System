@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Houses_SystemModelStoreContainer" CdmEntityContainer="Houses_SystemEntities">
+    <EntitySetMapping Name="Bills">
+      <EntityTypeMapping TypeName="Houses_SystemModel.Bill">
+        <MappingFragment StoreEntitySet="Bills">
+          <ScalarProperty Name="BillID" ColumnName="BillID" />
+          <ScalarProperty Name="HouseID" ColumnName="HouseID" />
+          <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+          <ScalarProperty Name="BillMonth" ColumnName="BillMonth" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Budgets">
+      <EntityTypeMapping TypeName="Houses_SystemModel.Budget">
+        <MappingFragment StoreEntitySet="Budgets">
+          <ScalarProperty Name="BudgetID" ColumnName="BudgetID" />
+          <ScalarProperty Name="HouseID" ColumnName="HouseID" />
+          <ScalarProperty Name="BudgetMonth" ColumnName="BudgetMonth" />
+          <ScalarProperty Name="BudgetAmount" ColumnName="BudgetAmount" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExpenseCategories">
+      <EntityTypeMapping TypeName="Houses_SystemModel.ExpenseCategory">
+        <MappingFragment StoreEntitySet="ExpenseCategories">
+          <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+          <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Expenses">
+      <EntityTypeMapping TypeName="Houses_SystemModel.Expens">
+        <MappingFragment StoreEntitySet="Expenses">
+          <ScalarProperty Name="ExpenseID" ColumnName="ExpenseID" />
+          <ScalarProperty Name="HouseID" ColumnName="HouseID" />
+          <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="ExpenseDate" ColumnName="ExpenseDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FamilyMembers">
+      <EntityTypeMapping TypeName="Houses_SystemModel.FamilyMember">
+        <MappingFragment StoreEntitySet="FamilyMembers">
+          <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+          <ScalarProperty Name="HouseID" ColumnName="HouseID" />
+          <ScalarProperty Name="Full_Name" ColumnName="Full_Name" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Relationship" ColumnName="Relationship" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Houses">
+      <EntityTypeMapping TypeName="Houses_SystemModel.House">
+        <MappingFragment StoreEntitySet="Houses">
+          <ScalarProperty Name="HouseID" ColumnName="HouseID" />
+          <ScalarProperty Name="HouseName" ColumnName="HouseName" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Payments">
+      <EntityTypeMapping TypeName="Houses_SystemModel.Payment">
+        <MappingFragment StoreEntitySet="Payments">
+          <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+          <ScalarProperty Name="BillID" ColumnName="BillID" />
+          <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+          <ScalarProperty Name="AmountPaid" ColumnName="AmountPaid" />
+          <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+          <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="Houses_SystemModel.sysdiagram">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="Delete_Bill" FunctionName="Houses_SystemModel.Store.Delete_Bill" />
+    <FunctionImportMapping FunctionImportName="insert_Bills" FunctionName="Houses_SystemModel.Store.insert_Bills" />
+    <FunctionImportMapping FunctionImportName="Update_Bills" FunctionName="Houses_SystemModel.Store.Update_Bills" />
+    <FunctionImportMapping FunctionImportName="Delete_Budget" FunctionName="Houses_SystemModel.Store.Delete_Budget" />
+    <FunctionImportMapping FunctionImportName="insert_Budget" FunctionName="Houses_SystemModel.Store.insert_Budget" />
+    <FunctionImportMapping FunctionImportName="Update_Budget" FunctionName="Houses_SystemModel.Store.Update_Budget" />
+    <FunctionImportMapping FunctionImportName="Delete_Categories" FunctionName="Houses_SystemModel.Store.Delete_Categories" />
+    <FunctionImportMapping FunctionImportName="insert_Categories" FunctionName="Houses_SystemModel.Store.insert_Categories" />
+    <FunctionImportMapping FunctionImportName="Update_Categories" FunctionName="Houses_SystemModel.Store.Update_Categories" />
+    <FunctionImportMapping FunctionImportName="Delete_Expenses" FunctionName="Houses_SystemModel.Store.Delete_Expenses" />
+    <FunctionImportMapping FunctionImportName="Insert_Expenses" FunctionName="Houses_SystemModel.Store.Insert_Expenses" />
+    <FunctionImportMapping FunctionImportName="Update_Expenses" FunctionName="Houses_SystemModel.Store.Update_Expenses" />
+    <FunctionImportMapping FunctionImportName="Delete_FamilyMembers" FunctionName="Houses_SystemModel.Store.Delete_FamilyMembers" />
+    <FunctionImportMapping FunctionImportName="Insert_FamilyMembers" FunctionName="Houses_SystemModel.Store.Insert_FamilyMembers" />
+    <FunctionImportMapping FunctionImportName="Update_FamilyMembers" FunctionName="Houses_SystemModel.Store.Update_FamilyMembers" />
+    <FunctionImportMapping FunctionImportName="Delete_House" FunctionName="Houses_SystemModel.Store.Delete_House" />
+    <FunctionImportMapping FunctionImportName="Insert_House" FunctionName="Houses_SystemModel.Store.Insert_House" />
+    <FunctionImportMapping FunctionImportName="Update_House" FunctionName="Houses_SystemModel.Store.Update_House" />
+    <FunctionImportMapping FunctionImportName="Delete_Payment" FunctionName="Houses_SystemModel.Store.Delete_Payment" />
+    <FunctionImportMapping FunctionImportName="insert_Payment" FunctionName="Houses_SystemModel.Store.insert_Payment" />
+    <FunctionImportMapping FunctionImportName="Update_Payment" FunctionName="Houses_SystemModel.Store.Update_Payment" />
+    <FunctionImportMapping FunctionImportName="Dayle_Payment" FunctionName="Houses_SystemModel.Store.Dayle_Payment">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="Houses_SystemModel.Dayle_Payment_Result">
+          <ScalarProperty Name="PaymentDay" ColumnName="PaymentDay" />
+          <ScalarProperty Name="Full_Name" ColumnName="Full_Name" />
+          <ScalarProperty Name="BillMonth" ColumnName="BillMonth" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+  </EntityContainerMapping>
+</Mapping>

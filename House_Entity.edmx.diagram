@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="85d07406ed1b49e2b9d3a81502b2f2a9" Name="Diagram1">
+        <EntityTypeShape EntityType="Houses_SystemModel.Bill" Width="1.5" PointX="3" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="Houses_SystemModel.Budget" Width="1.5" PointX="3" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Houses_SystemModel.ExpenseCategory" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Houses_SystemModel.Expens" Width="1.5" PointX="6" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Houses_SystemModel.FamilyMember" Width="1.5" PointX="3" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Houses_SystemModel.House" Width="1.5" PointX="0.75" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Houses_SystemModel.Payment" Width="1.5" PointX="5.25" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Houses_SystemModel.sysdiagram" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="Houses_SystemModel.FK__Bills__CategoryI__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="Houses_SystemModel.FK__Bills__HouseID__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="Houses_SystemModel.FK__Payments__BillID__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="Houses_SystemModel.FK__Budgets__HouseID__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="Houses_SystemModel.FK__Expenses__Catego__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="Houses_SystemModel.FK__Expenses__HouseI__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="Houses_SystemModel.FK__FamilyMem__House__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="Houses_SystemModel.FK__Payments__Member__5812160E" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
