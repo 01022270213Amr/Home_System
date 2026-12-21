@@ -51,6 +51,15 @@
             this.toolStripStatusLabel7 = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolStripStatusLabel8 = new System.Windows.Forms.ToolStripStatusLabel();
             this.textresidual = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel3 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.SmalPrice = new System.Windows.Forms.ToolStripStatusLabel();
+            this.MinPrice = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel10 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.AVG_Price = new System.Windows.Forms.ToolStripStatusLabel();
+            this.AVGPrice = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel5 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.Max_Price = new System.Windows.Forms.ToolStripStatusLabel();
+            this.MaxPrice = new System.Windows.Forms.ToolStripStatusLabel();
             this.groupBox1.SuspendLayout();
             this.TaskBare.SuspendLayout();
             this.SuspendLayout();
@@ -204,7 +213,16 @@
             this.textPayment,
             this.toolStripStatusLabel7,
             this.toolStripStatusLabel8,
-            this.textresidual});
+            this.textresidual,
+            this.toolStripStatusLabel3,
+            this.SmalPrice,
+            this.MinPrice,
+            this.toolStripStatusLabel10,
+            this.AVG_Price,
+            this.AVGPrice,
+            this.toolStripStatusLabel5,
+            this.Max_Price,
+            this.MaxPrice});
             this.TaskBare.Location = new System.Drawing.Point(0, 649);
             this.TaskBare.Name = "TaskBare";
             this.TaskBare.Size = new System.Drawing.Size(1149, 22);
@@ -275,6 +293,60 @@
             this.textresidual.Text = "0.00";
             this.textresidual.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // toolStripStatusLabel3
+            // 
+            this.toolStripStatusLabel3.Name = "toolStripStatusLabel3";
+            this.toolStripStatusLabel3.Size = new System.Drawing.Size(13, 17);
+            this.toolStripStatusLabel3.Text = "||";
+            // 
+            // SmalPrice
+            // 
+            this.SmalPrice.Name = "SmalPrice";
+            this.SmalPrice.Size = new System.Drawing.Size(60, 17);
+            this.SmalPrice.Text = "Min Price:";
+            // 
+            // MinPrice
+            // 
+            this.MinPrice.Name = "MinPrice";
+            this.MinPrice.Size = new System.Drawing.Size(28, 17);
+            this.MinPrice.Text = "0.00";
+            // 
+            // toolStripStatusLabel10
+            // 
+            this.toolStripStatusLabel10.Name = "toolStripStatusLabel10";
+            this.toolStripStatusLabel10.Size = new System.Drawing.Size(13, 17);
+            this.toolStripStatusLabel10.Text = "||";
+            // 
+            // AVG_Price
+            // 
+            this.AVG_Price.Name = "AVG_Price";
+            this.AVG_Price.Size = new System.Drawing.Size(58, 17);
+            this.AVG_Price.Text = "AVG Price";
+            // 
+            // AVGPrice
+            // 
+            this.AVGPrice.Name = "AVGPrice";
+            this.AVGPrice.Size = new System.Drawing.Size(28, 17);
+            this.AVGPrice.Text = "0.00";
+            // 
+            // toolStripStatusLabel5
+            // 
+            this.toolStripStatusLabel5.Name = "toolStripStatusLabel5";
+            this.toolStripStatusLabel5.Size = new System.Drawing.Size(13, 17);
+            this.toolStripStatusLabel5.Text = "||";
+            // 
+            // Max_Price
+            // 
+            this.Max_Price.Name = "Max_Price";
+            this.Max_Price.Size = new System.Drawing.Size(61, 17);
+            this.Max_Price.Text = "Max Price:";
+            // 
+            // MaxPrice
+            // 
+            this.MaxPrice.Name = "MaxPrice";
+            this.MaxPrice.Size = new System.Drawing.Size(28, 17);
+            this.MaxPrice.Text = "0.00";
+            // 
             // Home
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -323,5 +395,14 @@
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel8;
         private System.Windows.Forms.ToolStripStatusLabel textresidual;
         private System.Windows.Forms.Button button7;
+        private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel3;
+        private System.Windows.Forms.ToolStripStatusLabel SmalPrice;
+        private System.Windows.Forms.ToolStripStatusLabel MinPrice;
+        private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel10;
+        private System.Windows.Forms.ToolStripStatusLabel AVG_Price;
+        private System.Windows.Forms.ToolStripStatusLabel AVGPrice;
+        private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel5;
+        private System.Windows.Forms.ToolStripStatusLabel Max_Price;
+        private System.Windows.Forms.ToolStripStatusLabel MaxPrice;
     }
 }

@@ -64,6 +64,10 @@ namespace Home_System
                     textPayment.Text = payment.ToString("c");
                     textresidual.Text = residual.ToString("c");
                 }
+
+                MinPrice.Text = houses_.Payments.Select(s => s.AmountPaid ?? 0).DefaultIfEmpty().Min().ToString("C");
+                AVGPrice.Text = houses_.Payments.Select(s => s.AmountPaid ?? 0).DefaultIfEmpty().Average().ToString("C");
+                MaxPrice.Text = houses_.Payments.Select(s => s.AmountPaid ?? 0).DefaultIfEmpty().Max().ToString("C");
             }
             catch (Exception ex)
             {
