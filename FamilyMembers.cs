@@ -138,13 +138,6 @@ namespace Home_System
                     return;
 
                 int Member = (int)Box_Member.SelectedValue;
-
-                houses_.Delete_FamilyMembers(Member);
-
-                GetCol();
-                GetTabel();
-                Clear();
-
                 var family = Box_Member.SelectedItem as FamilyMember;
                 var house = Box_House.SelectedItem as House;
 
@@ -154,6 +147,13 @@ namespace Home_System
                    $"Full Name    is:   \t{textName.Text}\r" +
                    $"Phone        is:    \t{textPhone.Text}\r" +
                    $"Relationship is:     \t{textRelationship.Text}", $"{butDelete.Text} is done", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                houses_.Delete_FamilyMembers(Member);
+
+                GetCol();
+                GetTabel();
+                Clear();
+
             }
             catch (Exception ex)
             {

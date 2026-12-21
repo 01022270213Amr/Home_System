@@ -1,12 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Home_System
@@ -16,6 +10,15 @@ namespace Home_System
         private readonly Houses_SystemEntities houses_ = new Houses_SystemEntities();
         private readonly Houses houses = new Houses();
 
+        // On/off switch for each event (true = on, false = off)
+        private bool _onInsert = true;
+        private bool _onUpdate = true;
+        private bool _onDelete = true;
+        private bool _onClear = true;
+        private bool _onBudgetChanged = true;
+        private bool _onYearChanged = true;
+        private bool _onMonthChanged = true;
+        private bool _onDayChanged = true;
 
         private void GetCol()
         {
@@ -30,7 +33,7 @@ namespace Home_System
             Box_Budget.ValueMember = "BudgetID";
         }
 
-        private void GetDate() 
+        private void GetDate()
         {
             FillYears();
             FillMonths();
@@ -38,14 +41,11 @@ namespace Home_System
             Box_Manth.SelectedItem = DateTime.Today.Month;
             FillDays();
             Box_Date.SelectedItem = DateTime.Today.Day;
-            Box_year.SelectedIndexChanged += (s, e) => { FillDays(); UpdateText(); };
-            Box_Manth.SelectedIndexChanged += (s, e) => { FillDays(); UpdateText(); };
-            Box_Date.SelectedIndexChanged += (s, e) => UpdateText();
 
             UpdateText();
         }
 
-        private void GetTabel() 
+        private void GetTabel()
         {
             dataBudget.DataSource = null;
             dataBudget.DataSource = houses_.Budgets.Select(b => new
@@ -53,32 +53,33 @@ namespace Home_System
                 b.House.HouseName,
                 b.BudgetMonth,
                 b.BudgetAmount,
-            } ).ToList();
+            }).ToList();
         }
-        
-        private void Cleate() 
+
+        private void Cleate()
         {
             Box_Budget.SelectedValue = 1;
             textMonth.Text = DateTime.Now.ToString("yyyy-MM-dd");
             textAmount.Text = "0.00";
         }
-        
+
         public Budgets()
         {
             InitializeComponent();
 
-            Box_year.SelectedItem = DateTime.Today.Year;
-            Box_Manth.SelectedItem = DateTime.Today.Month;
-            Box_Date.SelectedItem = DateTime.Today.Day;
             textAmount.Maximum = Convert.ToInt64(houses_.Budgets.Sum(p => p.BudgetAmount));
-            
+
             FillYears();
             FillMonths();
+            Box_year.SelectedItem = DateTime.Today.Year;
+            Box_Manth.SelectedItem = DateTime.Today.Month;
             FillDays();
-            
-            Box_year.SelectedIndexChanged += (s, e) => { FillDays(); UpdateText(); };
-            Box_Manth.SelectedIndexChanged += (s, e) => { FillDays(); UpdateText(); };
-            Box_Date.SelectedIndexChanged += (s, e) => UpdateText();
+            Box_Date.SelectedItem = DateTime.Today.Day;
+
+            // wired once here, not inside GetDate
+            Box_year.SelectedIndexChanged += Box_year_Changed;
+            Box_Manth.SelectedIndexChanged += Box_Manth_Changed;
+            Box_Date.SelectedIndexChanged += Box_Date_Changed;
 
             UpdateText();
             GetCol();
@@ -86,14 +87,36 @@ namespace Home_System
             Cleate();
         }
 
+        private void Box_year_Changed(object sender, EventArgs e)
+        {
+            if (!_onYearChanged) return;
+            FillDays();
+            UpdateText();
+        }
+
+        private void Box_Manth_Changed(object sender, EventArgs e)
+        {
+            if (!_onMonthChanged) return;
+            FillDays();
+            UpdateText();
+        }
+
+        private void Box_Date_Changed(object sender, EventArgs e)
+        {
+            if (!_onDayChanged) return;
+            UpdateText();
+        }
+
         private void FillYears()
         {
+            Box_year.Items.Clear();
             for (int i = 1973; i <= DateTime.Today.Year; i++)
                 Box_year.Items.Add(i);
         }
 
         private void FillMonths()
         {
+            Box_Manth.Items.Clear();
             for (int i = 1; i <= 12; i++)
                 Box_Manth.Items.Add(i);
         }
@@ -127,6 +150,8 @@ namespace Home_System
 
         private void butInsert_Click(object sender, EventArgs e)
         {
+            if (!_onInsert) return;
+
             try
             {
                 houses_.insert_Budget((int)Box_House.SelectedValue, Convert.ToDateTime(textMonth.Text), Convert.ToDecimal(textAmount.Value));
@@ -150,6 +175,8 @@ namespace Home_System
 
         private void butUpdate_Click(object sender, EventArgs e)
         {
+            if (!_onUpdate) return;
+
             try
             {
                 if (Box_Budget.SelectedValue == null || Box_House.SelectedValue == null)
@@ -163,7 +190,7 @@ namespace Home_System
                 houses_.Update_Budget(BudgetId, (int)Box_House.SelectedValue, Convert.ToDateTime(textMonth.Text), Convert.ToDecimal(textAmount.Value));
 
                 GetCol();
-                Box_Budget.SelectedValue = BudgetId;   // keep the same bill selected
+                Box_Budget.SelectedValue = BudgetId;   // keep the same budget selected
                 GetTabel();
                 GetDate();
                 Cleate();
@@ -185,6 +212,8 @@ namespace Home_System
 
         private void butDelete_Click(object sender, EventArgs e)
         {
+            if (!_onDelete) return;
+
             try
             {
                 if (Box_Budget.SelectedValue == null)
@@ -198,7 +227,7 @@ namespace Home_System
                 houses_.Delete_Budget(BudgetId);
 
                 GetCol();
-                Box_Budget.SelectedValue = BudgetId;   // keep the same bill selected
+                Box_Budget.SelectedValue = BudgetId;
                 GetTabel();
                 GetDate();
                 Cleate();
@@ -207,12 +236,12 @@ namespace Home_System
                 var Bud = Box_Budget.SelectedItem as Budget;
 
                 MessageBox.Show($"{butDelete.Text} is :-\n" +
-                       $"Budget id is \t{Bud.BudgetID}\n" +
+                       $"Budget id is \t{Bud?.BudgetID}\n" +
                        $"House is :   \t{house?.HouseName}\n" +
                        $"Manth is :   \t{textMonth.Text:MMMM yyyy}\n" +
                        $"Amount is:   \t{textAmount.Value:c}", $"{butDelete.Text} is done", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 MessageBox.Show($"Error is:\t\r {ex.Message}\t\r {ex.Data}", $"{butDelete.Text} is error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -220,33 +249,35 @@ namespace Home_System
 
         private void Box_Budget_SelectedIndexChanged(object sender, EventArgs e)
         {
-                if (Box_Budget.SelectedValue == null) return;
-                if (!(Box_Budget.SelectedItem is Budget budget)) return;
+            if (!_onBudgetChanged) return;
 
-                if (budget.HouseID.HasValue)
-                    Box_House.SelectedValue = budget.HouseID.Value;
-                else
-                    Box_House.SelectedIndex = -1;
+            if (Box_Budget.SelectedValue == null) return;
+            if (!(Box_Budget.SelectedItem is Budget budget)) return;
 
-                textMonth.Text = budget.BudgetMonth?.ToString("yyyy-MM-dd") ?? string.Empty;
-                textAmount.Value = (decimal)budget.BudgetAmount;
-            
+            if (budget.HouseID.HasValue)
+                Box_House.SelectedValue = budget.HouseID.Value;
+            else
+                Box_House.SelectedIndex = -1;
+
+            textMonth.Text = budget.BudgetMonth?.ToString("yyyy-MM-dd") ?? string.Empty;
+            textAmount.Value = (decimal)budget.BudgetAmount;
         }
 
         private void ResetDate()
         {
-            Box_year.SelectedItem = DateTime.Today.Year;
-            Box_Manth.SelectedItem = DateTime.Today.Month;
-            Box_Date.SelectedItem = DateTime.Today.Day;
-            
             FillYears();
             FillMonths();
+            Box_year.SelectedItem = DateTime.Today.Year;
+            Box_Manth.SelectedItem = DateTime.Today.Month;
             FillDays();
+            Box_Date.SelectedItem = DateTime.Today.Day;
             UpdateText();
         }
 
         private void butClear_Click(object sender, EventArgs e)
         {
+            if (!_onClear) return;
+
             ResetDate();
             GetCol();
             GetTabel();

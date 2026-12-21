@@ -29,9 +29,9 @@ namespace Home_System
             return Enumerable.Range(0,12).Select(h => h == 0 ? 12 : h).ToList();
         }
 
-        public List<int> MintesList() 
+        public List<string> MintesList()
         {
-            return Enumerable.Range(0, 60).ToList();
+            return Enumerable.Range(0, 60).Select(m => m.ToString("00")).ToList();
         }
 
         public List<string> TTList() 

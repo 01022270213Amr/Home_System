@@ -14,7 +14,14 @@ namespace Home_System
         private bool _loading;
         private DateTime _selectedDate;
 
-        // The real date; the label and boxes only display it
+        // On/off switch for each EventArgs event (true = on, false = off)
+        private bool _onInsert = true;
+        private bool _onUpdate = true;
+        private bool _onDelete = true;
+        private bool _onClear = true;
+        private bool _onPaymentChanged = true;
+        private bool _onDateBoxes = true;
+
         private DateTime SelectedDate
         {
             get { return _selectedDate; }
@@ -41,9 +48,15 @@ namespace Home_System
             lodeDate();
 
             foreach (var box in new[] { Box_Date, Box_Manth, Box_year, Box_Houers, Box_Mentes, Box_tt })
-                box.SelectionChangeCommitted += (s, args) => SetDateFromBoxes();
+                box.SelectionChangeCommitted += DateBoxes_Changed;
 
             Reload();
+        }
+
+        private void DateBoxes_Changed(object sender, EventArgs e)
+        {
+            if (!_onDateBoxes) return;
+            SetDateFromBoxes();
         }
 
         private void lodeDate()
@@ -198,6 +211,8 @@ namespace Home_System
 
         private void butInsert_Click(object sender, EventArgs e)
         {
+            if (!_onInsert) return;
+
             if (!HasBillAndMember())
             {
                 ShowWarning("Please choose a bill and a family member.");
@@ -215,6 +230,8 @@ namespace Home_System
 
         private void butUpdate_Click(object sender, EventArgs e)
         {
+            if (!_onUpdate) return;
+
             if (Box_Payment.SelectedValue == null || !HasBillAndMember())
             {
                 ShowWarning("Please choose a payment, a bill and a family member.");
@@ -237,6 +254,8 @@ namespace Home_System
 
         private void butDelete_Click(object sender, EventArgs e)
         {
+            if (!_onDelete) return;
+
             if (Box_Payment.SelectedValue == null)
             {
                 ShowWarning("Please choose a payment.");
@@ -252,11 +271,14 @@ namespace Home_System
 
         private void butClear_Click(object sender, EventArgs e)
         {
+            if (!_onClear) return;
+
             Reload();
         }
 
         private void Box_Payment_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (!_onPaymentChanged) return;
             if (_loading) return;
             if (!(Box_Payment.SelectedValue is int id)) return;
 

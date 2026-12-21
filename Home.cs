@@ -10,22 +10,33 @@ namespace Home_System
     {
         private readonly Houses_SystemEntities houses_ = new Houses_SystemEntities();
         private readonly Bills bills = new Bills();
-        private  readonly Expenses expenses = new Expenses();
+        private readonly Expenses expenses = new Expenses();
         private readonly Payments payments = new Payments();
         private readonly FamilyMembers member = new FamilyMembers();
         private readonly ExpenseCategories expense_ = new ExpenseCategories();
         private readonly Houses houses = new Houses();
         private readonly Budgets budgets1 = new Budgets();
 
-
         private TabControl tabControlMain;
+
+        // On/off switch for each event (true = on, false = off)
+        private bool _onBill = true;
+        private bool _onPayment = true;
+        private bool _onCategories = true;
+        private bool _onExpenses = true;
+        private bool _onFamily = true;
+        private bool _onHouses = true;
+        private bool _onBudgets = true;
+        private bool _onDailypurchases = true;
+        private bool _onHomeLoad = true;
+        private bool _onRefresh = true;
+        private bool _onTabDraw = true;
+        private bool _onTabMouseDown = true;
 
         private const int StartDay = 26; // change to 27 if needed
 
-        // Returns the budget month and the payment date range for a given date
         private static (DateTime BudgetMonth, DateTime PeriodStart, DateTime PeriodEnd) GetBudgetPeriod(DateTime date)
         {
-            // On or after the start day, we are already in the next month's budget
             var budgetDate = date.Day >= StartDay ? date.AddMonths(1) : date;
 
             var periodEnd = new DateTime(budgetDate.Year, budgetDate.Month, StartDay); // exclusive
@@ -41,7 +52,6 @@ namespace Home_System
             {
                 var (budgetMonth, periodStart, periodEnd) = GetBudgetPeriod(DateTime.Now);
 
-                // fresh context on every refresh so changes from other users are visible
                 using (var db = new Houses_SystemEntities())
                 {
                     var budgets = db.Budgets
@@ -63,11 +73,11 @@ namespace Home_System
                     textTotal.Text = budgets.ToString("c");
                     textPayment.Text = payment.ToString("c");
                     textresidual.Text = residual.ToString("c");
-                }
 
-                MinPrice.Text = houses_.Payments.Select(s => s.AmountPaid ?? 0).DefaultIfEmpty().Min().ToString("C");
-                AVGPrice.Text = houses_.Payments.Select(s => s.AmountPaid ?? 0).DefaultIfEmpty().Average().ToString("C");
-                MaxPrice.Text = houses_.Payments.Select(s => s.AmountPaid ?? 0).DefaultIfEmpty().Max().ToString("C");
+                    MinPrice.Text = db.Payments.Select(s => s.AmountPaid ?? 0).DefaultIfEmpty().Min().ToString("C");
+                    AVGPrice.Text = db.Payments.Select(s => s.AmountPaid ?? 0).DefaultIfEmpty().Average().ToString("C");
+                    MaxPrice.Text = db.Payments.Select(s => s.AmountPaid ?? 0).DefaultIfEmpty().Max().ToString("C");
+                }
             }
             catch (Exception ex)
             {
@@ -96,13 +106,11 @@ namespace Home_System
             tabControlMain.MouseDown += TabControlMain_MouseDown;
 
             this.Controls.Add(tabControlMain);
-            // BringToFront ensures Dock.Fill uses only the space left by docked panels/menus
             tabControlMain.BringToFront();
         }
 
         private void OpenChild<T>() where T : Form, new()
         {
-            // If a tab for this form type is already open, select it
             foreach (TabPage page in tabControlMain.TabPages)
             {
                 if (page.Tag as Type == typeof(T))
@@ -124,7 +132,6 @@ namespace Home_System
                 Tag = typeof(T)
             };
 
-            // Remove the tab if the child form calls this.Close() internally
             child.FormClosed += (s, e) => CloseTab(tabPage);
 
             tabPage.Controls.Add(child);
@@ -155,6 +162,8 @@ namespace Home_System
 
         private void TabControlMain_DrawItem(object sender, DrawItemEventArgs e)
         {
+            if (!_onTabDraw) return;
+
             var tabPage = tabControlMain.TabPages[e.Index];
             var tabRect = tabControlMain.GetTabRect(e.Index);
             bool isSelected = (e.State & DrawItemState.Selected) == DrawItemState.Selected;
@@ -185,6 +194,8 @@ namespace Home_System
 
         private void TabControlMain_MouseDown(object sender, MouseEventArgs e)
         {
+            if (!_onTabMouseDown) return;
+
             for (int i = 0; i < tabControlMain.TabPages.Count; i++)
             {
                 var tabRect = tabControlMain.GetTabRect(i);
@@ -199,17 +210,58 @@ namespace Home_System
             }
         }
 
-        private void Bill_Click(object sender, EventArgs e) => OpenChild<Bills>();
-        private void butPayment_Click(object sender, EventArgs e) => OpenChild<Payments>();
-        private void butCategories_Click(object sender, EventArgs e) => OpenChild<ExpenseCategories>();
-        private void butExpenses_Click(object sender, EventArgs e) => OpenChild<Expenses>();
-        private void butFamily_Click(object sender, EventArgs e) => OpenChild<FamilyMembers>();
-        private void butHouses_Click(object sender, EventArgs e) => OpenChild<Houses>();
-        private void butBudgets_Click(object sender, EventArgs e) => OpenChild<Budgets>();
-        private void butDailypurchases_Click(object sender, EventArgs e) => OpenChild<Dailypurchases>();
+        private void Bill_Click(object sender, EventArgs e)
+        {
+            if (!_onBill) return;
+            OpenChild<Bills>();
+        }
+
+        private void butPayment_Click(object sender, EventArgs e)
+        {
+            if (!_onPayment) return;
+            OpenChild<Payments>();
+        }
+
+        private void butCategories_Click(object sender, EventArgs e)
+        {
+            if (!_onCategories) return;
+            OpenChild<ExpenseCategories>();
+        }
+
+        private void butExpenses_Click(object sender, EventArgs e)
+        {
+            if (!_onExpenses) return;
+            OpenChild<Expenses>();
+        }
+
+        private void butFamily_Click(object sender, EventArgs e)
+        {
+            if (!_onFamily) return;
+            OpenChild<FamilyMembers>();
+        }
+
+        private void butHouses_Click(object sender, EventArgs e)
+        {
+            if (!_onHouses) return;
+            OpenChild<Houses>();
+        }
+
+        private void butBudgets_Click(object sender, EventArgs e)
+        {
+            if (!_onBudgets) return;
+            OpenChild<Budgets>();
+        }
+
+        private void butDailypurchases_Click(object sender, EventArgs e)
+        {
+            if (!_onDailypurchases) return;
+            OpenChild<Dailypurchases>();
+        }
 
         private void Home_Load_1(object sender, EventArgs e)
         {
+            if (!_onHomeLoad) return;
+
             Date.Text = DateTime.Now.ToString("yyyy-MM-dd");
             button1.Text = bills.Text;
             button2.Text = payments.Text;
@@ -222,6 +274,7 @@ namespace Home_System
 
         private void button7_Click(object sender, EventArgs e)
         {
+            if (!_onRefresh) return;
             LoadTotals();
         }
     }
