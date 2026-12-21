@@ -1,11 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Home_System
@@ -13,48 +9,63 @@ namespace Home_System
     public partial class FamilyMembers : Form
     {
         private readonly Houses_SystemEntities houses_ = new Houses_SystemEntities();
-        private readonly Houses houses = new Houses();
-
-        private void GetCol()
-        {
-            Box_House.DataSource = null;
-            Box_House.DisplayMember = "HouseName";
-            Box_House.ValueMember = "HouseID";
-            Box_House.DataSource = houses_.Houses.AsNoTracking().ToList();
-
-            Box_Member.DataSource = null;
-            Box_Member.DisplayMember = "Full_Name";
-            Box_Member.ValueMember = "MemberID";
-            Box_Member.DataSource = houses_.FamilyMembers.AsNoTracking().ToList();
-        }
-
-        private void GetTabel()
-        {
-            dataFamily.DataSource = null;
-            dataFamily.DataSource = houses_.FamilyMembers.Select(f => new 
-                {
-                    f.House.HouseName,
-                    f.Full_Name,
-                    f.Phone,
-                    f.Relationship
-                }).ToList();
-        }
-        
-        private void Clear() 
-        {
-            Box_House.SelectedValue = 1;
-            Box_Member.SelectedValue = 1;
-            textName.Text = string.Empty;
-            textPhone.Text = string.Empty;
-            textRelationship.Text = string.Empty;
-        }
+        private bool _isLoading;
 
         public FamilyMembers()
         {
             InitializeComponent();
-            GetCol();
-            GetTabel();
+            RefreshData();
             Clear();
+        }
+
+        // Single O(H + M) pass: 1 query for Houses, 1 query for FamilyMembers, O(1) dictionary lookup for the grid.
+        private void RefreshData()
+        {
+            _isLoading = true;
+            try
+            {
+                var housesList = houses_.Houses.AsNoTracking().ToList();
+                var membersList = houses_.FamilyMembers.AsNoTracking().ToList();
+
+                var houseNames = housesList.ToDictionary(h => h.HouseID, h => h.HouseName);
+
+                Box_House.DisplayMember = "HouseName";
+                Box_House.ValueMember = "HouseID";
+                Box_House.DataSource = housesList;
+
+                Box_Member.DisplayMember = "Full_Name";
+                Box_Member.ValueMember = "MemberID";
+                Box_Member.DataSource = membersList;
+
+                dataFamily.DataSource = membersList.Select(f => new
+                {
+                    HouseName = f.HouseID.HasValue && houseNames.TryGetValue(f.HouseID.Value, out var name) ? name : string.Empty,
+                    f.Full_Name,
+                    f.Phone,
+                    f.Relationship
+                }).ToList();
+            }
+            finally
+            {
+                _isLoading = false;
+            }
+        }
+
+        private void Clear()
+        {
+            _isLoading = true;
+            try
+            {
+                Box_House.SelectedIndex = -1;
+                Box_Member.SelectedIndex = -1;
+                textName.Text = string.Empty;
+                textPhone.Text = string.Empty;
+                textRelationship.Text = string.Empty;
+            }
+            finally
+            {
+                _isLoading = false;
+            }
         }
 
         private void butinsert_Click(object sender, EventArgs e)
@@ -63,22 +74,25 @@ namespace Home_System
             {
                 if (Box_House.SelectedValue == null)
                 {
-                    MessageBox.Show($"Please choose a {houses.Text.ToLower()}.", "Invaled input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Please choose a house.", "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                houses_.Insert_FamilyMembers((int)Box_House.SelectedValue, textName.Text, textPhone.Text, textRelationship.Text);
-                GetCol();
-                GetTabel();
+                int houseId = (int)Box_House.SelectedValue;
+                var houseName = (Box_House.SelectedItem as House)?.HouseName ?? string.Empty;
+                string fullName = textName.Text;
+                string phone = textPhone.Text;
+                string relationship = textRelationship.Text;
+
+                houses_.Insert_FamilyMembers(houseId, fullName, phone, relationship);
+                RefreshData();
                 Clear();
 
-                var house = Box_House.SelectedItem as House;
-
                 MessageBox.Show($"{butinsert.Text} is:\t\r" +
-                    $"House Name   is: \t{house.HouseName}\r" +
-                    $"Full Name    is:  \t{textName.Text}\r" +
-                    $"Phone        is:   \t{textPhone.Text}\r" +
-                    $"Relationship is:    \t{textRelationship.Text}", $"{butinsert.Text} is done", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    $"House Name   is: \t{houseName}\r" +
+                    $"Full Name    is:  \t{fullName}\r" +
+                    $"Phone        is:   \t{phone}\r" +
+                    $"Relationship is:    \t{relationship}", $"{butinsert.Text} is done", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -92,31 +106,31 @@ namespace Home_System
             {
                 if (Box_Member.SelectedValue == null || Box_House.SelectedValue == null)
                 {
-                    MessageBox.Show($"Please choose a {this.Text.ToLower()} and {houses.Text.ToLower()}.", "Invaled input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show($"Please choose a {this.Text.ToLower()} and house.", "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
                 if (MessageBox.Show($"{butUpdate.Text} this {this.Text.ToLower()}?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
                     return;
 
-                int Member = (int)Box_Member.SelectedValue;
+                int memberId = (int)Box_Member.SelectedValue;
+                int houseId = (int)Box_House.SelectedValue;
+                var houseName = (Box_House.SelectedItem as House)?.HouseName ?? string.Empty;
+                string fullName = textName.Text;
+                string phone = textPhone.Text;
+                string relationship = textRelationship.Text;
 
-                houses_.Update_FamilyMembers(Member, (int)Box_House.SelectedValue, textName.Text, textPhone.Text, textRelationship.Text);
+                houses_.Update_FamilyMembers(memberId, houseId, fullName, phone, relationship);
 
-                GetCol();
-                Box_Member.SelectedValue = Member;
-                GetTabel();
+                RefreshData();
                 Clear();
 
-                var house = Box_House.SelectedItem as House;
-                var family = Box_Member.SelectedItem as FamilyMember;
-
                 MessageBox.Show($"{butUpdate.Text} is:\t\r" +
-                    $"Member ID    is:  \t{family.MemberID}\r" +
-                    $"House Name   is:   \t{house.HouseName}\r" +
-                    $"Full Name    is:    \t{textName.Text}\r" +
-                    $"Phone        is:     \t{textPhone.Text}\r" +
-                    $"Relationship is:      \t{textRelationship.Text}", $"{butUpdate.Text} is done", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    $"Member ID    is:  \t{memberId}\r" +
+                    $"House Name   is:   \t{houseName}\r" +
+                    $"Full Name    is:    \t{fullName}\r" +
+                    $"Phone        is:     \t{phone}\r" +
+                    $"Relationship is:      \t{relationship}", $"{butUpdate.Text} is done", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -130,30 +144,30 @@ namespace Home_System
             {
                 if (Box_Member.SelectedValue == null)
                 {
-                    MessageBox.Show($"Please choose a {this.Text.ToLower()}.","Invaled input",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                    MessageBox.Show($"Please choose a {this.Text.ToLower()}.", "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
                 if (MessageBox.Show($"{butDelete.Text} this {this.Text.ToLower()}?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
                     return;
 
-                int Member = (int)Box_Member.SelectedValue;
-                var family = Box_Member.SelectedItem as FamilyMember;
-                var house = Box_House.SelectedItem as House;
+                int memberId = (int)Box_Member.SelectedValue;
+                var houseName = (Box_House.SelectedItem as House)?.HouseName ?? string.Empty;
+                string fullName = textName.Text;
+                string phone = textPhone.Text;
+                string relationship = textRelationship.Text;
 
-                MessageBox.Show($"{butDelete.Text} is:\t\r" +
-                   $"Member ID    is: \t{family.MemberID}\r" +
-                   $"House Name   is:  \t{house.HouseName}\r" +
-                   $"Full Name    is:   \t{textName.Text}\r" +
-                   $"Phone        is:    \t{textPhone.Text}\r" +
-                   $"Relationship is:     \t{textRelationship.Text}", $"{butDelete.Text} is done", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                houses_.Delete_FamilyMembers(memberId);
 
-                houses_.Delete_FamilyMembers(Member);
-
-                GetCol();
-                GetTabel();
+                RefreshData();
                 Clear();
 
+                MessageBox.Show($"{butDelete.Text} is:\t\r" +
+                   $"Member ID    is: \t{memberId}\r" +
+                   $"House Name   is:  \t{houseName}\r" +
+                   $"Full Name    is:   \t{fullName}\r" +
+                   $"Phone        is:    \t{phone}\r" +
+                   $"Relationship is:     \t{relationship}", $"{butDelete.Text} is done", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -163,26 +177,25 @@ namespace Home_System
 
         private void Box_Member_SelectedIndexChanged(object sender, EventArgs e)
         {
-                if (Box_Member.SelectedValue == null) return;
-                if (!(Box_Member.SelectedItem is FamilyMember member)) return;
+            if (_isLoading || Box_Member.SelectedValue == null) return;
+            if (!(Box_Member.SelectedItem is FamilyMember member)) return;
 
-                if (Box_House.DataSource != null)
-                {
-                    if (member.HouseID.HasValue)
-                        Box_House.SelectedValue = member.HouseID.Value;
-                    else
-                        Box_House.SelectedIndex = -1;
-                }
+            if (Box_House.DataSource != null)
+            {
+                if (member.HouseID.HasValue)
+                    Box_House.SelectedValue = member.HouseID.Value;
+                else
+                    Box_House.SelectedIndex = -1;
+            }
 
-                textName.Text = member.Full_Name ?? string.Empty;
-                textPhone.Text = member.Phone ?? string.Empty;
-                textRelationship.Text = member.Relationship ?? string.Empty;
+            textName.Text = member.Full_Name ?? string.Empty;
+            textPhone.Text = member.Phone ?? string.Empty;
+            textRelationship.Text = member.Relationship ?? string.Empty;
         }
 
         private void butClear_Click(object sender, EventArgs e)
         {
-            GetCol();
-            GetTabel();
+            RefreshData();
             Clear();
         }
     }
