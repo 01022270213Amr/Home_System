@@ -25,3 +25,4 @@ D:\Home_System\Home_System\obj\Debug\Home_System.exe
 D:\Home_System\Home_System\obj\Debug\Home_System.pdb
 D:\Home_System\Home_System\obj\Debug\Home_System.Budgets.resources
 D:\Home_System\Home_System\obj\Debug\Home_System.Dailypurchases.resources
+D:\Home_System\Home_System\obj\Debug\Home_System.Screen.resources

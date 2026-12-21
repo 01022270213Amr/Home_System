@@ -87,6 +87,7 @@
             // 
             // button7
             // 
+            this.button7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.button7.Location = new System.Drawing.Point(12, 543);
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(146, 36);

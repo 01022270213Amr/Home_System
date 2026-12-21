@@ -207,6 +207,8 @@
             // 
             // textAmount
             // 
+            this.textAmount.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.textAmount.DecimalPlaces = 2;
             this.textAmount.Location = new System.Drawing.Point(148, 139);
             this.textAmount.Name = "textAmount";

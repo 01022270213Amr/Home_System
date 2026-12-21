@@ -67,14 +67,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Home_System.exe" size="690168">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Home_System.exe" size="801784">
       <assemblyIdentity name="Home_System" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>lZATrYT77CWcNiVM4llLiZfi81Z1QZDWTSbPHdpU0kI=</dsig:DigestValue>
+        <dsig:DigestValue>kBi5SHe1sGNY1p5Vo+U43VUsP3/UBOK2/L68FGBU7PM=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
