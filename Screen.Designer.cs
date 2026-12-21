@@ -77,6 +77,8 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.progressBar1);
+            this.MaximumSize = new System.Drawing.Size(894, 466);
+            this.MinimumSize = new System.Drawing.Size(894, 466);
             this.Name = "Screen";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;

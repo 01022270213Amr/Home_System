@@ -9,6 +9,8 @@ D:\Home_System\Home_System\bin\Release\EntityFramework.xml
 D:\Home_System\Home_System\bin\Release\EntityFramework.SqlServer.xml
 D:\Home_System\Home_System\obj\Debug\Home_System.csproj.AssemblyReference.cache
 D:\Home_System\Home_System\obj\Debug\Home_System.Bills.resources
+D:\Home_System\Home_System\obj\Debug\Home_System.Budgets.resources
+D:\Home_System\Home_System\obj\Debug\Home_System.Dailypurchases.resources
 D:\Home_System\Home_System\obj\Debug\Home_System.ExpenseCategories.resources
 D:\Home_System\Home_System\obj\Debug\Home_System.Expenses.resources
 D:\Home_System\Home_System\obj\Debug\Home_System.FamilyMembers.resources
@@ -16,6 +18,7 @@ D:\Home_System\Home_System\obj\Debug\Home_System.Home.resources
 D:\Home_System\Home_System\obj\Debug\Home_System.Houses.resources
 D:\Home_System\Home_System\obj\Debug\Home_System.Payments.resources
 D:\Home_System\Home_System\obj\Debug\Home_System.Properties.Resources.resources
+D:\Home_System\Home_System\obj\Debug\Home_System.Screen.resources
 D:\Home_System\Home_System\obj\Debug\Home_System.csproj.GenerateResource.cache
 D:\Home_System\Home_System\obj\Debug\Home_System.csproj.CoreCompileInputs.cache
 D:\Home_System\Home_System\obj\Debug\Home_System.exe.manifest
@@ -23,6 +26,3 @@ D:\Home_System\Home_System\obj\Debug\Home_System.application
 D:\Home_System\Home_System\obj\Debug\Home_Sys.1E0ED3D7.Up2Date
 D:\Home_System\Home_System\obj\Debug\Home_System.exe
 D:\Home_System\Home_System\obj\Debug\Home_System.pdb
-D:\Home_System\Home_System\obj\Debug\Home_System.Budgets.resources
-D:\Home_System\Home_System\obj\Debug\Home_System.Dailypurchases.resources
-D:\Home_System\Home_System\obj\Debug\Home_System.Screen.resources
