@@ -33,15 +33,17 @@ namespace Home_System
         private bool _onTabDraw = true;
         private bool _onTabMouseDown = true;
 
-        private const int StartDay = 26; // change to 27 if needed
-
-        private static (DateTime BudgetMonth, DateTime PeriodStart, DateTime PeriodEnd) GetBudgetPeriod(DateTime date)
+        private const int StartDay = 28;
+        private (DateTime budgetMonth, DateTime periodStart, DateTime periodEnd) GetBudgetPeriod(DateTime date)
         {
-            var budgetDate = date.Day >= StartDay ? date.AddMonths(1) : date;
+            var today = date.Date;
 
-            var periodEnd = new DateTime(budgetDate.Year, budgetDate.Month, StartDay); // exclusive
-            var periodStart = periodEnd.AddMonths(-1);                                 // inclusive
-            var budgetMonth = new DateTime(budgetDate.Year, budgetDate.Month, 1);
+            DateTime periodStart = today.Day >= StartDay
+                ? new DateTime(today.Year, today.Month, StartDay)
+                : new DateTime(today.Year, today.Month, StartDay).AddMonths(-1);
+
+            DateTime periodEnd = periodStart.AddMonths(1);
+            DateTime budgetMonth = new DateTime(periodStart.Year, periodStart.Month, 1);
 
             return (budgetMonth, periodStart, periodEnd);
         }
@@ -54,12 +56,15 @@ namespace Home_System
 
                 using (var db = new Houses_SystemEntities())
                 {
+                    var budgetMonthEnd = budgetMonth.AddMonths(1);
                     var budgets = db.Budgets
                         .AsNoTracking()
                         .Where(d => d.BudgetMonth.HasValue
-                                 && d.BudgetMonth.Value.Month == budgetMonth.Month
-                                 && d.BudgetMonth.Value.Year == budgetMonth.Year)
-                        .Sum(d => d.BudgetAmount) ?? 0m;
+                                 && d.BudgetMonth.Value >= budgetMonth
+                                 && d.BudgetMonth.Value < budgetMonthEnd)
+                        .OrderByDescending(d => d.BudgetID)
+                        .Select(d => d.BudgetAmount)
+                        .FirstOrDefault() ?? 0m;
 
                     var payment = db.Payments
                         .AsNoTracking()
@@ -84,6 +89,8 @@ namespace Home_System
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
         }
+
+       
 
         public Home()
         {
